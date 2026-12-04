@@ -1,0 +1,180 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+    --purple: #8b5cf6;
+    --pink: #f472b6;
+    --dark: #33264f;
+    --bg: #faf7ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+.progress-container {
+    width: 300px;
+    margin: 20px auto;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 15px;
+    background-color: lightgray;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-el {
+    width: 0%;
+    height: 100%;
+    background-color: black;
+    transition: width 0.5s;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark);
+
+    background:
+        radial-gradient(circle at 15% 15%, #fce7f3 0, transparent 30%),
+        radial-gradient(circle at 85% 85%, #ddd6fe 0, transparent 30%),
+        var(--bg);
+}
+
+/* App title */
+h1 {
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin: 0 0 8px;
+
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Beaver mascot */
+img {
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 0 10px;
+    filter: drop-shadow(0 15px 20px #8b5cf625);
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Squat count label */
+h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #a78bfa;
+}
+
+#count-el {
+    font-size: clamp(5rem, 18vw, 8rem);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -5px;
+    margin: 10px 0 28px;
+
+    color: var(--dark);
+
+    transition: transform 0.15s ease;
+}
+
+/* Buttons */
+button {
+    width: 150px;
+    height: 150px;
+    margin: 6px 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    font-family: inherit;
+    font-size: 2.5rem;
+    font-weight: 900;
+
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+button:first-of-type {
+    color: white;
+    background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+    box-shadow: 0 8px 0 #6d28d9, 0 12px 25px #8b5cf630;
+}
+
+button:last-of-type {
+    color: #8b5cf6;
+    background: white;
+    box-shadow: 0 8px 0 #e9ddff, 0 12px 25px #8b5cf615;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.05);
+}
+
+button:active {
+    transform: translateY(5px) scale(0.96);
+    box-shadow: none;
+}
+
+button:focus-visible {
+    outline: 4px solid #f9a8d4;
+    outline-offset: 4px;
+}
+
+/* Mascot floating animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    img {
+        width: min(250px, 70vw);
+    }
+
+    button {
+        width: 68px;
+        height: 68px;
+        border-radius: 22px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.click-btn {
+    color: blue;
+}
